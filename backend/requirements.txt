@@ -1,0 +1,52 @@
+# ============================================================
+# NEXUS AI TRADER 2026 - Python Dependencies
+# ============================================================
+
+# --- Core Backend ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.1
+
+# --- AI Providers ---
+anthropic>=0.43.0
+google-genai>=1.5.0
+
+# --- Exchange Connectivity ---
+ccxt>=4.4.0
+
+# --- Technical Indicators ---
+pandas>=2.2.0
+numpy>=2.1.0
+ta>=0.11.0
+
+# --- Memory / RAG ---
+lancedb>=0.17.0
+sentence-transformers>=3.4.0
+
+# --- Analytics ---
+duckdb>=1.2.0
+
+# --- Alerts ---
+python-telegram-bot>=21.0
+
+# --- Scheduling ---
+APScheduler>=3.10.0
+
+# --- Logging ---
+python-json-logger>=3.2.0
+
+# --- HTTP Client ---
+httpx>=0.28.0
+aiohttp>=3.11.0
+
+# --- Jinja2 for prompt templates ---
+jinja2>=3.1.0
+
+# --- Testing ---
+pytest>=8.3.0
+pytest-asyncio>=0.25.0
+
+# --- Utilities ---
+websockets>=14.0

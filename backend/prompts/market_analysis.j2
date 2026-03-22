@@ -1,0 +1,54 @@
+## MARKET DATA FOR {{ symbol }} ({{ timeframe }})
+
+### Price Action (Last {{ candles|length }} candles)
+Current Price: {{ current_price }}
+24h Change: {{ price_change_24h }}%
+{% for c in candles[-5:] %}
+{{ c.timestamp.strftime('%Y-%m-%d %H:%M') }} | O:{{ "%.2f"|format(c.open) }} H:{{ "%.2f"|format(c.high) }} L:{{ "%.2f"|format(c.low) }} C:{{ "%.2f"|format(c.close) }} V:{{ "%.0f"|format(c.volume) }}
+{% endfor %}
+
+### Technical Indicators
+{% if indicators.rsi_14 is not none %}RSI(14): {{ "%.2f"|format(indicators.rsi_14) }}{% endif %}
+{% if indicators.macd_line is not none %}MACD Line: {{ "%.4f"|format(indicators.macd_line) }}{% endif %}
+{% if indicators.macd_signal is not none %}MACD Signal: {{ "%.4f"|format(indicators.macd_signal) }}{% endif %}
+{% if indicators.macd_histogram is not none %}MACD Histogram: {{ "%.4f"|format(indicators.macd_histogram) }}{% endif %}
+{% if indicators.bb_upper is not none %}BB Upper: {{ "%.2f"|format(indicators.bb_upper) }}{% endif %}
+{% if indicators.bb_middle is not none %}BB Middle: {{ "%.2f"|format(indicators.bb_middle) }}{% endif %}
+{% if indicators.bb_lower is not none %}BB Lower: {{ "%.2f"|format(indicators.bb_lower) }}{% endif %}
+{% if indicators.atr_14 is not none %}ATR(14): {{ "%.2f"|format(indicators.atr_14) }}{% endif %}
+
+{% if orderbook_bids %}
+### Orderbook Summary
+Top Bids: {% for b in orderbook_bids[:5] %}{{ "%.2f"|format(b.price) }}({{ "%.3f"|format(b.quantity) }}) {% endfor %}
+Top Asks: {% for a in orderbook_asks[:5] %}{{ "%.2f"|format(a.price) }}({{ "%.3f"|format(a.quantity) }}) {% endfor %}
+{% if spread_pct is not none %}Spread: {{ "%.4f"|format(spread_pct) }}%{% endif %}
+{% endif %}
+
+{% if fear_greed_index is not none %}
+### Sentiment
+Fear & Greed Index: {{ fear_greed_index }}/100
+{% endif %}
+{% if sentiment_summary %}
+News Summary: {{ sentiment_summary }}
+{% endif %}
+{% if funding_rate is not none %}
+Funding Rate: {{ "%.6f"|format(funding_rate) }}
+{% endif %}
+
+{% if rag_context %}
+### Similar Past Trades (RAG Memory)
+{% for trade in rag_context %}
+Trade {{ loop.index }}: {{ trade.action_taken }} @ similar conditions | Result: {{ "%.2f"|format(trade.result_pnl_pct) }}% | Reasoning: {{ trade.reasoning[:100] }}
+{% endfor %}
+{% endif %}
+
+{% if portfolio %}
+### Portfolio State
+Balance: {{ "%.2f"|format(portfolio.balance_usdt) }} USDT
+Open Positions: {{ portfolio.open_positions }}
+Daily PnL: {{ "%.2f"|format(portfolio.daily_pnl_pct) }}%
+Weekly PnL: {{ "%.2f"|format(portfolio.weekly_pnl_pct) }}%
+{% endif %}
+
+---
+Analyze the above data and provide your trade signal as JSON.
